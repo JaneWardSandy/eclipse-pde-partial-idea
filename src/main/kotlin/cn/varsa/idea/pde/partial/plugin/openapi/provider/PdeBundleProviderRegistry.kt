@@ -18,10 +18,12 @@ class PdeBundleProviderRegistry {
     location: TargetLocationDefinition,
     processFeature: (File) -> Unit = {},
     processBundle: (File) -> Unit
-  ) = TargetBundleProvider.EP_NAME.extensionList.forEach {
-    if (it.resolveDirectory(rootDirectory, processFeature, processBundle)) {
-      location.type = it.type
-      return
+  ) {
+    for (provider in TargetBundleProvider.EP_NAME.extensionList) {
+      if (provider.resolveDirectory(rootDirectory, processFeature, processBundle)) {
+        location.type = provider.type
+        break
+      }
     }
   }
 }
